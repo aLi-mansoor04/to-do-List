@@ -1,0 +1,173 @@
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f0f2f5;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  padding: 24px;
+}
+
+/* ── Card ── */
+#main {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ── Heading ── */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #4f46e5;
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* ── List ── */
+.list {
+  list-style: none;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list li {
+  padding: 13px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #374151;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  position: relative;
+  padding-left: 38px;
+}
+
+/* Checkbox-style circle */
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.list li:hover {
+  background: #f5f3ff;
+  border-color: #e0e7ff;
+}
+
+.list li:hover::before {
+  border-color: #4f46e5;
+}
+
+/* Completed state (JS applies line-through) */
+.list li[style*="line-through"] {
+  color: #b0b8c1;
+  background: #f8f8f8;
+  opacity: 0.7;
+}
+
+.list li[style*="line-through"]::before {
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+
+/* ── Form ── */
+.add {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.add input[type="text"] {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add input[type="text"]::placeholder {
+  color: #b0b8c1;
+}
+
+.add input[type="text"]:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.add input[type="submit"] {
+  padding: 11px 18px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.add input[type="submit"]:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.add input[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  #main {
+    padding: 28px 20px 22px;
+  }
+
+  .add {
+    flex-direction: column;
+  }
+
+  .add input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+  }
+}

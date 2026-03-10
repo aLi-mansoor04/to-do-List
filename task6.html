@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="to-do.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id = "main">
+    <h1>To-do List</h1>
+
+        <ul class = "list">
+
+        </ul>
+      <form class="add">
+        <input type="text" name="task" placeholder="Task Name" required />
+        <input type="submit" value="+ Add Task" />
+      </form>   
+</body>
+<script>
+const add = document.querySelector(".add")
+const list = document.querySelector(".list")
+
+add.addEventListener("submit", function(e){
+
+    e.preventDefault()
+
+    const addedtask = add.task.value
+
+    const li = document.createElement("li")
+
+    li.innerText = addedtask
+
+    list.appendChild(li)
+
+    add.reset()
+
+})
+    list.addEventListener("click", function (e) {
+        const list = document.querySelector(".list")
+        if (e.target.tagName === "LI") {
+
+            e.target.style.textDecoration = "line-through"
+
+        }
+
+    })
+</script>
+</html>

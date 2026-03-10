@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Form Example</h2>
+
+    <form id="form">
+
+        <input type="text" id="name" placeholder="Enter name">
+
+        <input type="email" id="email" placeholder="Enter email">
+
+        <input type ="password" id = "password" placeholder="Enter password">
+
+        <button type="submit">Submit</button>
+
+    </form>
+</body>
+
+<script>
+    const form = document.querySelector("#form")
+    const nameInput = document.querySelector("#name")
+    const emailInput = document.querySelector("#email")
+    const pass = document.querySelector("#password")
+
+    form.addEventListener("submit", function (e) {
+
+        e.preventDefault()
+
+        const name = nameInput.value
+        const email = emailInput.value
+        const password = pass.value
+        
+        console.log("Name:", name)
+        console.log("Email:", email)
+        if(password.length<8){
+            console.log("Length should be more than 8")
+        }
+        if(password.length>10){
+            console.log("Length should be smaller than 10")
+        }
+        if (!/[A-Z]/.test(password)) {
+    console.log("A letter should be capital letter ");
+}
+
+
+
+    })
+</script>
+
+</html>
